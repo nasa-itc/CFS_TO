@@ -600,7 +600,7 @@ int32 TO_RcvMsg(int32 iBlocking)
     }
     /* Implementation may set usWakeupTimeout instead of relying on
      * Scheduler for wakeup message. */
-    else if (iStatus == CFE_SB_TIME_OUT)
+    else if (iStatus == CFE_SB_TIME_OUT || iStatus == CFE_SB_NO_MESSAGE)
     {
         TO_ProcessNewCmds();
         TO_ProcessTlmPipes();
